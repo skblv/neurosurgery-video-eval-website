@@ -1,4 +1,5 @@
 import { MODEL_RELEASES, type ModelRelease } from "./modelReleases.ts";
+import { EVALUATIONS } from "./evaluations.ts";
 
 interface ScoreRow {
   id: string;
@@ -39,7 +40,12 @@ export function releaseFamilies(points: readonly ReleasePoint[]) {
   const providers = new Set(points.map((point) => point.provider));
   return [...new Set([...Object.keys(FAMILY_LABELS), ...providers])]
     .filter((provider) => providers.has(provider))
-    .map((provider) => ({ provider, label: FAMILY_LABELS[provider] ?? provider }));
+    .map((provider) => ({
+      provider,
+      label: Object.hasOwn(FAMILY_LABELS, provider)
+        ? FAMILY_LABELS[provider]
+        : EVALUATIONS.families.get(provider)?.name ?? provider,
+    }));
 }
 
 /** Pure, deterministic layout also used by the server-rendered page. Points never jitter. */

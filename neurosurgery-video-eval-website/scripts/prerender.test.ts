@@ -7,6 +7,7 @@ import { SITE_BASE, SITE_URL } from "../site.config.ts";
 import { ROUTES } from "../src/data/domains.ts";
 import { PAGE_SEO, routePath } from "../src/data/routes.ts";
 import { MODEL_RELEASES } from "../src/data/modelReleases.ts";
+import { EVALUATIONS } from "../src/data/evaluations.ts";
 import { singleModelFrontier } from "../src/data/paretoFrontier.ts";
 
 test("every public route ships readable HTML, scores, metadata, real links, and existing assets", () => {
@@ -72,6 +73,9 @@ test("summary includes Action and prerenders every model on the branded release 
   const zeroShotRows = [...table.matchAll(/<tr[^>]*data-model-kind="zero-shot"[^>]*>([\s\S]*?)<\/tr>/g)].map((match) => match[1]).join("");
   const totals = Array.from(zeroShotRows.matchAll(/<td class="summary-total">(-?[\d.]+)<\/td>/g), (match) => match[1]).sort();
   const datedZeroShotIds = Array.from(table.matchAll(/<tr[^>]*data-model-id="([^"]+)"[^>]*data-model-kind="zero-shot"/g), (match) => match[1]).filter((id) => Object.hasOwn(MODEL_RELEASES, id)).sort();
+  for (const id of Object.keys(EVALUATIONS.releases)) {
+    assert.equal(datedZeroShotIds.filter((model) => model === id).length, 1, id);
+  }
   const figure = html.match(/<figure class="release-plot"[^>]*>([\s\S]*?)<\/figure>/)![1];
   assert(html.indexOf('<figure class="release-plot"') > html.indexOf(table) + table.length, "Release chart follows the leaderboard");
   assert.match(figure, /<h3 id="release-plot-heading">Surgical Intelligence Index: How well do LLMs perform against specialized models across surgical tasks\?<\/h3>/);
@@ -148,7 +152,7 @@ test("the existing index plots preserve their copy controls, black axes, and met
   assert.match(css, /\.release-family-legend-box\s*\{[^}]*stroke:\s*#000;[^}]*stroke-width:\s*1;/);
 });
 
-test("the cost frontier follows Historical performance and plots every current summary model at its current score", () => {
+test("the cost frontier follows Historical performance and plots each priced model at its current score", () => {
   const html = readFileSync("dist/index.html", "utf8");
   const figure = html.match(/<figure class="release-plot pareto-plot"[^>]*>([\s\S]*?)<\/figure>/)![1];
   assert(html.indexOf('id="release-plot-heading"') < html.indexOf(figure));
@@ -164,9 +168,9 @@ test("the cost frontier follows Historical performance and plots every current s
     group: match[2] === "zero-shot" ? "llm" : "specialised",
     score: match[3].match(/<td class="summary-total">([^<]+)<\/td>/)![1],
   }]));
-  const costData = JSON.parse(readFileSync("src/data/paretoCosts.json", "utf8"));
-  assert.deepEqual(costData.models.map((row: { id: string }) => row.id).sort(), [...models.keys()].sort(), "Cost data covers all current models without extras");
-  for (const cost of costData.models) {
+  for (const id of EVALUATIONS.unpriced) assert(models.delete(id), id);
+  assert.deepEqual(EVALUATIONS.costs.map((row) => row.id).sort(), [...models.keys()].sort());
+  for (const cost of EVALUATIONS.costs) {
     assert.deepEqual(Object.keys(cost).sort(), ["costPerMillionFrames", "id"]);
     assert(Number.isFinite(cost.costPerMillionFrames) && cost.costPerMillionFrames > 0);
   }

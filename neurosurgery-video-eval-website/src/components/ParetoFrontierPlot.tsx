@@ -1,5 +1,5 @@
 import { useRef, useState, type MouseEvent } from "react";
-import costs from "../data/paretoCosts.json";
+import { EVALUATIONS } from "../data/evaluations";
 import { singleModelFrontier, staircasePath } from "../data/paretoFrontier";
 import { SUMMARY_TABLE_ROWS } from "../data/summary";
 import { PlotCopyButton } from "./PlotCopyButton";
@@ -21,7 +21,7 @@ const GROUPS = [
   { id: "llm", label: "LLMs", color: "var(--accent)" },
   { id: "specialised", label: "Specialised models", color: "var(--uchicago-maroon)" },
 ] as const;
-const COSTS_BY_ID = new Map(costs.models.map((row) => [row.id, row]));
+const COSTS_BY_ID = new Map(EVALUATIONS.costs.map((row) => [row.id, row]));
 const POINTS = SUMMARY_TABLE_ROWS.flatMap((row) => {
   const cost = COSTS_BY_ID.get(row.id);
   if (!cost || row.total === null) return [];

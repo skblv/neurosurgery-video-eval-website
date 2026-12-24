@@ -3,9 +3,15 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "imports": {
+    "#evaluation-files": {
+      "node": "./scripts/evaluationFiles.ts",
+      "default": "./src/data/evaluationFiles.ts"
+    }
+  },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && node --experimental-strip-types scripts/validate-results.ts && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node --experimental-strip-types scripts/prerender.ts && node --experimental-strip-types --test scripts/prerender.test.ts scripts/paretoFrontier.test.ts",
+    "build": "tsc -b && node --experimental-strip-types scripts/validate-results.ts && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node --experimental-strip-types scripts/prerender.ts && node --experimental-strip-types --test scripts/prerender.test.ts scripts/paretoFrontier.test.ts scripts/evaluations.test.ts",
     "validate-results": "node --experimental-strip-types scripts/validate-results.ts",
     "lint": "oxlint",
     "preview": "vite preview"

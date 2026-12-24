@@ -47,6 +47,7 @@ export interface ModelResult {
   id: string;
   model: string;
   provider: Provider;
+  sourceRunId: string | null;
   metrics: Record<MetricId, MetricValue | null>;
 }
 
@@ -135,9 +136,9 @@ function parseModelResult(value: unknown, where: string): ModelResult {
   const record = asRecord(value, where);
   requireExactKeys(record, RESULT_KEYS, where);
 
-  if (record.sourceRunId !== null) {
-    asNonEmptyString(record.sourceRunId, `${where}.sourceRunId`);
-  }
+  const sourceRunId = record.sourceRunId === null
+    ? null
+    : asNonEmptyString(record.sourceRunId, `${where}.sourceRunId`);
 
   const metricsRecord = asRecord(record.metrics, `${where}.metrics`);
   requireExactKeys(metricsRecord, METRIC_ORDER, `${where}.metrics`);
@@ -151,6 +152,7 @@ function parseModelResult(value: unknown, where: string): ModelResult {
     id: asNonEmptyString(record.id, `${where}.id`),
     model: asNonEmptyString(record.model, `${where}.model`),
     provider: parseProvider(record.provider, `${where}.provider`),
+    sourceRunId,
     metrics,
   };
 }

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { isNewModel, MODEL_PUBLISHED_ON, NEW_BADGE_DAYS, MANUALLY_BADGED_MODEL_IDS } from "../src/data/leaderboard.ts";
-import { MODEL_RELEASES } from "../src/data/modelReleases.ts";
+import { CURATED_RELEASES, MODEL_RELEASES } from "../src/data/modelReleases.ts";
 import rawGestureResults from "../src/data/gestureResults.json" with { type: "json" };
 import { parseGestureResultsFile } from "../src/data/gestureResultsSchema.ts";
 
@@ -29,7 +29,7 @@ test("release-based badges last exactly fourteen days from release, measured in 
 
 test("Qwen Max 0902 is new, while older Qwen and unknown or composite releases are not", () => {
   const now = new Date("2026-09-09T03:00:00Z");
-  assert.deepEqual(Object.keys(MODEL_RELEASES).filter((id) => isNewModel(id, now)), [
+  assert.deepEqual(Object.keys(CURATED_RELEASES).filter((id) => isNewModel(id, now)), [
     "claude-fable-5_1", "gemini-3_8-flash", "qwen3-8-max-0902", "gpt-6-astra", "gpt-6-astra-max", "gemini-4-argon",
   ]);
   for (const id of ["qwen3-8-27b", "qwen3-8-max", "sdsc-uchicago-reference", "lemonfm-linear-probe", "unknown"]) {
@@ -50,7 +50,7 @@ test("Gemini 4 Argon and OmniRAS are pinned as New", () => {
   ]);
   assert.equal(MODEL_PUBLISHED_ON["gemini-4-argon"], "2026-09-30");
   const afterReleaseWindows = new Date("2026-12-31T12:00:00Z");
-  assert.deepEqual(Object.keys(MODEL_RELEASES).filter((id) => isNewModel(id, afterReleaseWindows)), ["gemini-4-argon"]);
+  assert.deepEqual(Object.keys(CURATED_RELEASES).filter((id) => isNewModel(id, afterReleaseWindows)), ["gemini-4-argon"]);
   assert.equal(isNewModel("claude-fable-5_1", afterReleaseWindows), false);
   assert.equal(isNewModel("claude-opus-5", afterReleaseWindows), false);
   for (const id of ["omnir-1b-attentive", "omnir-2b-attentive", "omnir-1b-linear", "omnir-2b-linear"]) {
@@ -250,7 +250,7 @@ test("prerendered tables never bake in New badges that could outlive their relea
 
 test("summary model titles reserve an inline badge slot without creating a separate badge line", () => {
   const html = readFileSync("dist/index.html", "utf8");
-  assert.equal([...html.matchAll(/class="summary-model-title"><span>/g)].length, 25);
+  assert.equal([...html.matchAll(/class="summary-model-title"><span>/g)].length, [...html.matchAll(/<tr data-model-id=/g)].length);
   const css = readFileSync("src/index.css", "utf8");
   assert.match(css, /\.summary-model-title\s*\{[^}]*display: inline-flex;[^}]*flex-wrap: nowrap;[^}]*white-space: nowrap;/);
   assert.match(css, /\.summary-model-title > \.badge-new\s*\{[^}]*flex: none;[^}]*margin-left: 0;/);

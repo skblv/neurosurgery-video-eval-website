@@ -1,4 +1,4 @@
-import { evaluationLogoExtension } from "../data/evaluationLogos";
+import { providerLogoUrl } from "../data/evaluationLogos";
 import { PROVIDER_ICONS } from "../data/providerIcons";
 import qwenLogo from "../assets/logos/qwen.svg?no-inline";
 import sdscMark from "../assets/logos/sdsc-mark.svg?no-inline";
@@ -16,6 +16,6 @@ export function PlotModelLogo({ provider, x, y }: { provider: string; x: number;
       <image href={boothShield} x={x + 1.98} y={y - 5.1} width="8.04" height="10.2" />
     </> : icon ? <path d={icon.path} fill={icon.hex}
       transform={`translate(${x - (minX + width / 2) * scale} ${y - (minY + height / 2) * scale}) scale(${scale})`} />
-      : <image href={provider === "qwen" ? qwenLogo : `${import.meta.env.BASE_URL}provider-logos/${provider}.${evaluationLogoExtension(provider)}`} x={x - size / 2} y={y - size / 2} width={size} height={size} />}
+      : <image href={provider === "qwen" ? qwenLogo : providerLogoUrl(provider)} x={x - size / 2} y={y - size / 2} width={size} height={size} />}
   </g>;
 }

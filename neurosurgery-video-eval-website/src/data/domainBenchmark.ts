@@ -3,10 +3,9 @@
  * and Skill-assessment leaderboards.
  */
 
-import rawDomainResults from "./domainResults.json";
+import { EVALUATIONS } from "./evaluations.ts";
 import {
   DOMAIN_DATASET_ORDER,
-  parseDomainResultsFile,
   type DomainDatasetId,
 } from "./domainResultsSchema";
 import {
@@ -23,7 +22,7 @@ import { isLeaderboardModelVisible } from "./leaderboardVisibility";
 
 export type { DomainDatasetId };
 
-const RESULTS = parseDomainResultsFile(rawDomainResults);
+const RESULTS = EVALUATIONS.domains;
 
 export const DOMAIN_RESULTS_GENERATED_AT = RESULTS.generatedAt;
 

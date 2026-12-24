@@ -6,8 +6,8 @@
  * overwrites; see `resultsSchema.ts` for the contract it must satisfy.
  */
 
-import rawResults from "./results.json";
-import { DATASET_ORDER, METRIC_ORDER, parseResultsFile } from "./resultsSchema";
+import { EVALUATIONS } from "./evaluations.ts";
+import { DATASET_ORDER, METRIC_ORDER } from "./resultsSchema";
 import type { DatasetId, MetricId, MetricValue, ModelResult, Provider } from "./resultsSchema";
 import { isLeaderboardModelVisible } from "./leaderboardVisibility";
 
@@ -15,6 +15,7 @@ export { DATASET_ORDER, METRIC_ORDER };
 export type { DatasetId, MetricId, MetricValue, ModelResult, Provider };
 
 const KNOWN_PROVIDER_LABELS: Record<string, string> = {
+  ...Object.fromEntries(Array.from(EVALUATIONS.families, ([id, family]) => [id, family.name])),
   internal: "Surgical Data Science Collective × Chicago Booth",
   openai: "OpenAI",
   anthropic: "Anthropic",
@@ -133,7 +134,7 @@ export function instrumentWeightsUrl(
   return INSTRUMENT_WEIGHTS_URLS[datasetId][modelId] ?? null;
 }
 
-const RESULTS = parseResultsFile(rawResults);
+const RESULTS = EVALUATIONS.instruments;
 
 export const RESULTS_GENERATED_AT = RESULTS.generatedAt;
 

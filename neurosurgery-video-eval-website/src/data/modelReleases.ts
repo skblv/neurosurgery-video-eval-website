@@ -1,6 +1,8 @@
+import { EVALUATIONS } from "./evaluations.ts";
+
 export interface ModelRelease {
   date: string;
-  source: string;
+  source?: string;
   note?: string;
   additionalSource?: string;
 }
@@ -10,7 +12,7 @@ export interface ModelRelease {
  * Not training cutoffs, evaluation dates, catalog creation times, or later relaunches.
  * Primary sources checked 2026-09-09. Keep unknown dates absent, never impute them.
  */
-export const MODEL_RELEASES: Readonly<Record<string, ModelRelease>> = {
+export const CURATED_RELEASES: Readonly<Record<string, ModelRelease>> = {
   "gemma3-27b-it": {
     date: "2025-03-12",
     source: "https://developers.googleblog.com/en/introducing-gemma3/",
@@ -118,4 +120,9 @@ export const MODEL_RELEASES: Readonly<Record<string, ModelRelease>> = {
     note: "Limited preview for invited cyber defenders on September 30; general availability October 13.",
     additionalSource: "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/",
   },
+};
+
+export const MODEL_RELEASES: Readonly<Record<string, ModelRelease>> = {
+  ...CURATED_RELEASES,
+  ...EVALUATIONS.releases,
 };

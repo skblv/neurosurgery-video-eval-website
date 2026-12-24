@@ -1,4 +1,4 @@
-import { evaluationLogoExtension } from "../data/evaluationLogos";
+import { providerLogoUrl } from "../data/evaluationLogos";
 import { boothShield, sdscMark } from "../assets/logos";
 import { providerLabel, type Provider } from "../data/benchmark";
 import { PROVIDER_ICONS } from "../data/providerIcons";
@@ -13,35 +13,16 @@ function JointMark({ size }: { size: number }) {
   );
 }
 
-/**
- * Logo for a newly submitted family, served from the static site.
- *
- * The eval publisher drops the uploaded file at
- * `provider-logos/<slug>.(png|svg|jpg|jpeg|webp)` when results land.
- */
 function UploadedMark({ provider, size }: { provider: Provider; size: number }) {
   const label = providerLabel(provider);
-  const candidates = [...new Set([evaluationLogoExtension(provider), "png", "svg", "jpg", "jpeg", "webp"])].map(
-    (ext) => `${import.meta.env.BASE_URL}provider-logos/${provider}.${ext}`,
-  );
 
   return (
     <span className="model-icon" title={label}>
       <img
-        src={candidates[0]}
+        src={providerLogoUrl(provider)}
         alt=""
         width={size}
         height={size}
-        onError={(event) => {
-          const img = event.currentTarget;
-          const next = Number(img.dataset.next ?? "1");
-          if (next < candidates.length) {
-            img.dataset.next = String(next + 1);
-            img.src = candidates[next];
-            return;
-          }
-          img.style.visibility = "hidden";
-        }}
       />
     </span>
   );

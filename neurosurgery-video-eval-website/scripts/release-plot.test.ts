@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { MODEL_RELEASES } from "../src/data/modelReleases.ts";
+import { CURATED_RELEASES, MODEL_RELEASES } from "../src/data/modelReleases.ts";
 import { releasePoints, releaseTimestamp, releasePlotLayout, releaseFamilies } from "../src/data/releasePlot.ts";
 
 test("release dates are strict UTC dates backed by original developer sources", () => {
   const hosts = new Set(["developers.googleblog.com", "blog.google", "www.anthropic.com", "platform.claude.com", "openai.com", "www.kimi.com", "docs.x.ai", "github.com", "z.ai", "www.alibabacloud.com"]);
-  assert.equal(Object.keys(MODEL_RELEASES).length, 23);
-  for (const [id, release] of Object.entries(MODEL_RELEASES)) {
+  assert.equal(Object.keys(CURATED_RELEASES).length, 23);
+  for (const [id, release] of Object.entries(CURATED_RELEASES)) {
     assert.notEqual(releaseTimestamp(release.date), null, id);
     const url = new URL(release.source);
     assert.equal(url.protocol, "https:");
@@ -37,7 +37,7 @@ test("points preserve exact table totals, keep incomplete models, and never inve
 });
 
 test("responsive layout preserves dates and scores without jitter or clipping", () => {
-  const rows = Object.keys(MODEL_RELEASES).map((id, index) => ({ id, model: id, total: 0.48 + index / 100, provider: id.split("-")[0] }));
+  const rows = Object.keys(MODEL_RELEASES).map((id, index) => ({ id, model: id, total: 0.48 + (index % 50) / 100, provider: id.split("-")[0] }));
   const points = releasePoints(rows);
   for (const width of [360, 480, 680, 920]) {
     const layout = releasePlotLayout(points, width, 480);

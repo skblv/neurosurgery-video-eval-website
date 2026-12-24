@@ -1,4 +1,4 @@
-import { evaluationLogoExtension } from "../data/evaluationLogos";
+import { providerLogoUrl } from "../data/evaluationLogos";
 import {
   Bar,
   BarChart,
@@ -101,7 +101,7 @@ function AxisIcon({ provider, x, y }: { provider: string; x: number; y: number }
   if (!icon) {
     return (
       <image
-        href={`${import.meta.env.BASE_URL}provider-logos/${provider}.${evaluationLogoExtension(provider)}`}
+        href={providerLogoUrl(provider)}
         x={x}
         y={y}
         height={ICON_SIZE}

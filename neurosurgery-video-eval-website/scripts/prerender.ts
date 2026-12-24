@@ -3,9 +3,14 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { SITE_BASE, SITE_URL } from "../site.config.ts";
 import { ROUTES } from "../src/data/domains.ts";
+import { EVALUATION_LOGOS } from "../src/data/evaluationLogos.ts";
 import { PAGE_SEO, routePath } from "../src/data/routes.ts";
 
 const output = resolve("dist");
+for (const [provider, { extension, url }] of EVALUATION_LOGOS) {
+  const path = resolve(output, "provider-logos", `${provider}.${extension}`);
+  await writeFile(path, Buffer.from(url.split(",")[1], "base64"), { flag: "wx" });
+}
 const template = await readFile(resolve(output, "index.html"), "utf8");
 const { render } = await import(pathToFileURL(resolve("dist-ssr/entry-server.js")).href);
 if (!template.includes('<!--seo-head-->') || !template.includes('<div id="root"></div>')) {

@@ -4,17 +4,13 @@
  * instead of breaking the published page. Run via `npm run build`.
  */
 
-import rawResults from "../src/data/results.json" with { type: "json" };
+import { EVALUATIONS } from "../src/data/evaluations.ts";
 import rawGestureResults from "../src/data/gestureResults.json" with { type: "json" };
-import rawDomainResults from "../src/data/domainResults.json" with { type: "json" };
-import { DATASET_ORDER, parseResultsFile } from "../src/data/resultsSchema.ts";
+import { DATASET_ORDER } from "../src/data/resultsSchema.ts";
 import { parseGestureResultsFile } from "../src/data/gestureResultsSchema.ts";
-import {
-  DOMAIN_DATASET_ORDER,
-  parseDomainResultsFile,
-} from "../src/data/domainResultsSchema.ts";
+import { DOMAIN_DATASET_ORDER } from "../src/data/domainResultsSchema.ts";
 
-const parsed = parseResultsFile(rawResults);
+const parsed = EVALUATIONS.instruments;
 
 const counts = DATASET_ORDER.map(
   (dataset) => `${dataset}: ${parsed.datasets[dataset].results.length} models`,
@@ -27,7 +23,7 @@ console.log(
     `${gesture.benchmark.results.length} models; ${gesture.benchmark.procedureCount} procedure)`,
 );
 
-const domain = parseDomainResultsFile(rawDomainResults);
+const domain = EVALUATIONS.domains;
 const domainCounts = DOMAIN_DATASET_ORDER.map(
   (dataset) => `${dataset}: ${domain.datasets[dataset].results.length} models`,
 ).join(", ");

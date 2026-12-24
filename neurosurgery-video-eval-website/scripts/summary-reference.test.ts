@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { calculateSpecialistReference, SPECIALIST_REFERENCE_ID, type SummaryDataset } from "../src/data/summaryScoring.ts";
 import { radarProfiles, radarScale } from "../src/data/radarScale.ts";
 import { matchesModelSearch } from "../src/data/modelSearch.ts";
+import { MODEL_RELEASES } from "../src/data/modelReleases.ts";
 
 function dataset(id: string, referenceId: string, reference: number | null, chance: number | null): SummaryDataset {
   return { id, name: id, metric: "microF1", referenceId, chance, results: [
@@ -43,9 +44,9 @@ test("summary shows only the requested extra rows, using measured LemonFM scores
   const html = readFileSync("dist/index.html", "utf8");
   const table = html.match(/<table class="summary-table">([\s\S]*?)<\/table>/)![1];
   const rows = [...table.matchAll(/<tr data-model-id="([^"]+)" data-model-kind="([^"]+)">([\s\S]*?)<\/tr>/g)];
-  assert.equal(rows.length, 24);
   assert(!rows.some((row) => row[1].startsWith("omnir-")));
-  assert.equal(rows.filter((row) => row[2] === "zero-shot").length, 22);
+  assert.deepEqual(rows.filter((row) => row[2] === "zero-shot").map((row) => row[1]).sort(),
+    Object.keys(MODEL_RELEASES).sort());
   assert.deepEqual(rows.filter((row) => row[2] !== "zero-shot").map((row) => row[1]), [SPECIALIST_REFERENCE_ID, "lemonfm-linear-probe"]);
   const reference = rows.find((row) => row[1] === SPECIALIST_REFERENCE_ID)![3];
   const cells = (row: string) => [...row.matchAll(/<td[^>]*>([^<]*)<\/td>/g)].map((match) => match[1]);
@@ -74,13 +75,15 @@ test("summary shows only the requested extra rows, using measured LemonFM scores
   assert.deepEqual(cells(lemon), [mean([scores[0], action, ...scores.slice(1)]), scores[0], action, ...scores.slice(1)].map((value) => value.toFixed(3)));
   assert(lemon.includes("LemonFM (linear probe)") && lemon.includes("provider-logos/visurg.png"));
   assert(html.includes("LemonFM uses task-trained linear probes.") && html.includes("it is not one model."));
-  assert(!html.includes(`data-model="${SPECIALIST_REFERENCE_ID}"`) && !html.includes('data-model="lemonfm-linear-probe"'), "No invented release dates or changes to the zero-shot historical plot");
+  const history = html.match(/<figure class="release-plot"[^>]*>([\s\S]*?)<\/figure>/)![1];
+  assert(!history.includes(`data-model="${SPECIALIST_REFERENCE_ID}"`) && !history.includes('data-model="lemonfm-linear-probe"'));
   assert(!html.includes("Change LemonFM") && !html.includes("Change SDSC/UChicago"), "Default spider selections stay unchanged");
 });
 
 test("historical plots show a dashed SDSC-green reference at one without inventing a release", () => {
   const html = readFileSync("dist/index.html", "utf8");
-  const charts = [...html.matchAll(/<svg class="release-plot-(wide|medium|compact)"[^>]*>([\s\S]*?)<\/svg>/g)];
+  const history = html.match(/<figure class="release-plot"[^>]*>([\s\S]*?)<\/figure>/)![1];
+  const charts = [...history.matchAll(/<svg class="release-plot-(wide|medium|compact)"[^>]*>([\s\S]*?)<\/svg>/g)];
   assert.equal(charts.length, 3);
   for (const chart of charts) {
     const reference = chart[2].match(/<g class="release-reference"[^>]*>([\s\S]*?)<\/g>/)![0];
