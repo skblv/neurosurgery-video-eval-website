@@ -1,0 +1,144 @@
+{
+  "id": "eval-my0amn7c-6c7ffa5e-83c2-4b43-ab53-b667d41a6d8d",
+  "modelId": "anthropic/claude-opus-5.6",
+  "displayName": "Claude Opus 5.6",
+  "releaseDate": "2026-12-23",
+  "completedAt": 1798048052589,
+  "family": {
+    "id": "anthropic",
+    "name": "Claude"
+  },
+  "datasets": [
+    {
+      "id": "cadis",
+      "exactMatch": 59.925093632958806,
+      "microF1": 95.15954570037857,
+      "exactMatchCI": [
+        55.61797752808989,
+        64.04494382022472
+      ],
+      "microF1CI": [
+        94.5242613174302,
+        95.73638197713518
+      ]
+    },
+    {
+      "id": "cholect50",
+      "exactMatch": 79.80000000000001,
+      "microF1": 90.05714285714286,
+      "exactMatchCI": [
+        77.3,
+        82.3
+      ],
+      "microF1CI": [
+        88.65826538176427,
+        91.39865370231863
+      ]
+    },
+    {
+      "id": "cholect50verbs",
+      "exactMatch": 36.6,
+      "microF1": 72.37585489146595,
+      "exactMatchCI": [
+        33.800000000000004,
+        39.7
+      ],
+      "microF1CI": [
+        70.65217391304348,
+        73.99527186761229
+      ]
+    },
+    {
+      "id": "dsad",
+      "exactMatch": 33.300000000000004,
+      "microF1": 69.14514692787176,
+      "exactMatchCI": [
+        30.5,
+        36.5
+      ],
+      "microF1CI": [
+        67.15555555555555,
+        71.0567296996663
+      ]
+    },
+    {
+      "id": "endoscapes",
+      "exactMatch": 36.43031784841076,
+      "microF1": 82.85163776493256,
+      "exactMatchCI": [
+        32.02933985330073,
+        41.075794621026894
+      ],
+      "microF1CI": [
+        81.34044173648134,
+        84.2988413903316
+      ]
+    },
+    {
+      "id": "pitvis",
+      "exactMatch": 64.60000000000001,
+      "microF1": 60.44386422976501,
+      "exactMatchCI": [
+        61.7,
+        67.5
+      ],
+      "microF1CI": [
+        57.51724137931035,
+        63.55987055016181
+      ]
+    },
+    {
+      "id": "pitvissteps",
+      "exactMatch": 43.8,
+      "microF1": 43.8,
+      "exactMatchCI": [
+        40.6,
+        47
+      ],
+      "microF1CI": [
+        40.6,
+        47
+      ]
+    },
+    {
+      "id": "pitvqa",
+      "exactMatch": 30.599999999999998,
+      "microF1": 43.85,
+      "exactMatchCI": [
+        27.700000000000003,
+        33.4
+      ],
+      "microF1CI": [
+        41.349999999999994,
+        46.400000000000006
+      ]
+    },
+    {
+      "id": "sarrarp50",
+      "exactMatch": 40.723270440251575,
+      "microF1": 40.723270440251575,
+      "exactMatchCI": [
+        36.94968553459119,
+        44.339622641509436
+      ],
+      "microF1CI": [
+        36.94968553459119,
+        44.339622641509436
+      ]
+    },
+    {
+      "id": "surgvu",
+      "exactMatch": 26.900000000000002,
+      "microF1": 58.324205914567365,
+      "exactMatchCI": [
+        24.4,
+        29.5
+      ],
+      "microF1CI": [
+        56.23815967523681,
+        60.30204962243797
+      ]
+    }
+  ],
+  "costPerMillionFrames": 8383.407390138711
+}
