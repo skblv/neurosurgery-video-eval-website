@@ -1,7 +1,7 @@
 {
   "id": "eval-my0amn7c-6c7ffa5e-83c2-4b43-ab53-b667d41a6d8d",
   "modelId": "anthropic/claude-opus-5.6",
-  "displayName": "Claude Opus 5.6",
+  "displayName": "Claude Opus 5.6 [high]",
   "releaseDate": "2026-12-23",
   "completedAt": 1798048052589,
   "family": {
