@@ -46,7 +46,8 @@
 .release-tick { fill: #000; font-size: 14px; font-variant-numeric: tabular-nums; }
 .release-axis-label { fill: #000; font-size: 14px; }
 .release-family-legend { pointer-events: none; font-size: 14px; fill: #000; }
-.release-family-legend-box { fill: var(--paper); stroke: #000; stroke-width: 1; }
+.release-family-legend-box { fill: var(--paper); stroke: var(--rule); }
+.release-legend-divider { stroke: var(--rule-soft); }
 .release-point { cursor: pointer; outline: none; }
 .release-model-logo { pointer-events: none; }
 .release-focus-ring { fill: none; stroke: var(--ink); stroke-width: 1; opacity: 0; }
@@ -54,7 +55,8 @@
 .release-tooltip { pointer-events: none; font-size: 12px; fill: #000; }
 .release-tooltip rect { fill: var(--paper); stroke: var(--rule); filter: drop-shadow(0 3px 6px #0000000d); }
 .release-tooltip-name { fill: #000; font-size: 13px; font-weight: 600; }
-.release-plot-compact .release-tick, .release-plot-compact .release-axis-label, .release-plot-compact .release-family-legend { font-size: 17px; }
+.release-plot-compact .release-tick, .release-plot-compact .release-axis-label { font-size: 17px; }
+.release-plot-compact .release-family-legend { font-size: 15px; }
 .release-plot-compact .release-tooltip { font-size: 17px; }
 .release-plot-compact .release-tooltip-name { font-size: 17px; }
 @media (min-width: 651px) and (max-width: 900px) {

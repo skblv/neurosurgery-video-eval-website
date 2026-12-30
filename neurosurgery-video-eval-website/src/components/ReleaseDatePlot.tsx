@@ -13,6 +13,11 @@ const TITLE = "Surgical Intelligence Index: How well do LLMs perform against spe
 const SUBTITLE = "Historical performance";
 const METHODOLOGY = plotMethodology(SUMMARY_MODALITIES);
 const HEIGHT = 480;
+const LEGEND_WIDTH = 328;
+const LEGEND_COLUMNS = 3;
+const LEGEND_ROW_HEIGHT = 28;
+const LEGEND_DIVIDER = Math.ceil(FAMILIES.length / LEGEND_COLUMNS) * LEGEND_ROW_HEIGHT + 14;
+const LEGEND_HEIGHT = LEGEND_DIVIDER + (REFERENCE?.total != null ? 42 : 6);
 const LAYOUTS = [
   { width: 920, className: "release-plot-wide", layout: releasePlotLayout(POINTS, 920, HEIGHT) },
   { width: 680, className: "release-plot-medium", layout: releasePlotLayout(POINTS, 680, HEIGHT) },
@@ -36,7 +41,13 @@ export function ReleaseDatePlot() {
     </figcaption>
     {LAYOUTS.map(({ width, className, layout }) => {
       const compact = width === 360;
-      const legendColumnWidth = compact ? 100 : 84;
+      const insetX = layout.bounds.left + 12;
+      const insetY = layout.bounds.top + 12;
+      const above = insetX + LEGEND_WIDTH > layout.bounds.right - 12 ||
+        layout.points.some(({ x, y }) => x < insetX + LEGEND_WIDTH + 14 && y < insetY + LEGEND_HEIGHT + 14);
+      const top = above ? -LEGEND_HEIGHT - 4 : 0;
+      const legendX = above ? (width - LEGEND_WIDTH) / 2 : insetX;
+      const legendY = above ? top + 2 : insetY;
       const active = layout.points.find((point) => point.id === activeId);
       const tooltipWidth = 238;
       const tooltipX = active ? Math.max(12, Math.min(width - tooltipWidth - 12, active.x - tooltipWidth / 2)) : 0;
@@ -44,7 +55,7 @@ export function ReleaseDatePlot() {
       const selectNearest = (event: MouseEvent<SVGSVGElement>) => {
         const rect = event.currentTarget.getBoundingClientRect();
         const x = (event.clientX - rect.left) * width / rect.width;
-        const y = (event.clientY - rect.top) * HEIGHT / rect.height;
+        const y = top + (event.clientY - rect.top) * (HEIGHT - top) / rect.height;
         let distance = (24 * width / rect.width) ** 2;
         let id: string | null = null;
         for (const point of layout.points) {
@@ -53,7 +64,7 @@ export function ReleaseDatePlot() {
         }
         setActiveId(id);
       };
-      return <svg key={width} ref={width === 920 ? plotRef : undefined} className={className} viewBox={`0 0 ${width} ${HEIGHT}`} role="group" aria-label="Surgical Intelligence Index by model release date" data-axis-max="1"
+      return <svg key={width} ref={width === 920 ? plotRef : undefined} className={className} viewBox={`0 ${top} ${width} ${HEIGHT - top}`} role="group" aria-label="Surgical Intelligence Index by model release date" data-axis-max="1"
         onMouseMove={selectNearest} onClick={(event) => { if (event.detail > 0) selectNearest(event); }}>
         {layout.yTicks.map((tick) => <g key={tick}>
           <line x1={layout.bounds.left} x2={layout.bounds.right} y1={layout.y(tick)} y2={layout.y(tick)} className="release-grid" />
@@ -70,16 +81,19 @@ export function ReleaseDatePlot() {
           <line x1={layout.bounds.left} x2={layout.bounds.right} y1={layout.y(REFERENCE.total)} y2={layout.y(REFERENCE.total)} className="release-reference-line" />
         </g> : null}
         <text x={(layout.bounds.left + layout.bounds.right) / 2} y={layout.bounds.bottom + (compact ? 64 : 54)} textAnchor="middle" className="release-axis-label">Release date</text>
-        <g className="release-family-legend" role="group" aria-label="Model families" transform={`translate(${layout.bounds.left + 12} ${layout.bounds.top + 12})`}>
-          <rect className="release-family-legend-box" width={Math.ceil(FAMILIES.length / 4) * legendColumnWidth + 20} height={Math.min(FAMILIES.length, 4) * 25 + 18 + (REFERENCE?.total != null ? 42 : 0)} />
-          {FAMILIES.map((family, index) => <g key={family.provider} data-family={family.provider} transform={`translate(${Math.floor(index / 4) * legendColumnWidth} ${22 + index % 4 * 25})`}>
-            <PlotModelLogo provider={family.provider} x={22} y={0} />
-            <text x="37" y="0" dy="0.35em">{family.label}</text>
+        <g className="release-family-legend" role="group" aria-label="Model families" transform={`translate(${legendX} ${legendY})`}>
+          <rect className="release-family-legend-box" width={LEGEND_WIDTH} height={LEGEND_HEIGHT} rx="7" />
+          {FAMILIES.map((family, index) => <g key={family.provider} data-family={family.provider}
+            transform={`translate(${index % LEGEND_COLUMNS * 96} ${23 + Math.floor(index / LEGEND_COLUMNS) * LEGEND_ROW_HEIGHT})`}>
+            <PlotModelLogo provider={family.provider} x={24} y={0} />
+            <text x="40" y="0" dy="0.35em">{family.label}</text>
           </g>)}
-          {REFERENCE?.total != null ? <g className="release-reference-key" role="img" aria-label="SDSC/UChicago specialist model">
+          {REFERENCE?.total != null ? <g className="release-reference-key" role="img"
+            aria-label="SDSC/UChicago specialist model" transform={`translate(0 ${LEGEND_DIVIDER})`}>
             <title>{`${REFERENCE.model}: composite specialist reference (${REFERENCE.total.toFixed(3)})`}</title>
-            <line x1="10" x2="34" y1={Math.min(FAMILIES.length, 4) * 25 + 26} y2={Math.min(FAMILIES.length, 4) * 25 + 26} className="release-reference-line" />
-            <text x="37" y={Math.min(FAMILIES.length, 4) * 25 + 26} dy="0.35em">SDSC/UChicago<tspan x="37" dy="18"> specialist model</tspan></text>
+            <line x1="15" x2={LEGEND_WIDTH - 15} className="release-legend-divider" />
+            <line x1="15" x2="34" y1="21" y2="21" className="release-reference-line" />
+            <text x="40" y="21" dy="0.35em">SDSC/UChicago specialist model</text>
           </g> : null}
         </g>
         {layout.points.map((point) => <g key={point.id} className="release-point" role="button" tabIndex={0}

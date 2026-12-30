@@ -97,8 +97,7 @@ test("historical plots show a dashed SDSC-green reference at one without inventi
     assert(key.includes('class="release-reference-line"') && key.includes('aria-label="SDSC/UChicago specialist model"'));
     assert(!/<image|<path/.test(key), "Reference legend uses a dash, not a logo");
     const label = key.match(/<text[^>]*>([\s\S]*?)<\/text>/)![1];
-    assert.equal(label.replace(/<[^>]+>/g, ""), "SDSC/UChicago specialist model");
-    assert(label.includes('<tspan x="37" dy="18">'), "Wrap the label inside the compact legend instead of expanding its width");
+    assert.equal(label, "SDSC/UChicago specialist model");
   }
   const css = readFileSync("src/index.css", "utf8");
   assert.match(css, /\.release-reference-line\s*\{[^}]*stroke: var\(--sdsc-green\);[^}]*stroke-dasharray: 7 5;/);

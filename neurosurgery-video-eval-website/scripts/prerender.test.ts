@@ -83,13 +83,12 @@ test("summary includes Action and prerenders every model on the branded release 
   assert(!figure.includes("Plot copied as PNG.") && !figure.includes("release-copy-status"));
   assert(!figure.toLowerCase().includes("total index"));
   assert.match(figure, /<p class="release-subtitle">Historical performance<\/p>/);
-  const layouts = Array.from(figure.matchAll(/<svg class="release-plot-(?:wide|medium|compact)"[^>]*>([\s\S]*?)<\/svg>/g), (match) => match[1]);
+  const layouts = Array.from(figure.matchAll(/<svg class="release-plot-(?:wide|medium|compact)"[^>]*>[\s\S]*?<\/svg>/g), (match) => match[0]);
   assert.equal(layouts.length, 3, "Desktop, tablet and phone layouts");
   assert.equal(Array.from(figure.matchAll(/data-axis-max="1"/g)).length, 3);
   assert.match(figure, /<span class="plot-address">eval\.surgicalvideo\.io<\/span>/);
   assert(figure.includes('alt="SDSC"') && figure.includes('alt="Chicago Booth"'), "Branding lives inside the chart figure");
-  for (const [index, svg] of layouts.entries()) {
-    const compact = index === 2;
+  for (const svg of layouts) {
     assert.match(svg, /class="release-tick">1\.00<\/text>/);
     const dateTicks = Array.from(svg.matchAll(/<text([^>]*) class="release-tick">((?:[A-Z][a-z]{2} \d{4})|(?:<tspan[^>]*>[A-Z][a-z]{2}<\/tspan><tspan[^>]*>\d{4}<\/tspan>))<\/text>/g));
     assert(dateTicks.length > 0);
@@ -103,11 +102,16 @@ test("summary includes Action and prerenders every model on the branded release 
     const families = Array.from(legend.matchAll(/data-family="([^"]+)"/g), (match) => match[1]);
     for (const family of ["openai", "anthropic", "gemini", "google", "qwen", "moonshot", "zai", "xai"]) assert(families.includes(family));
     assert.equal(new Set(families).size, families.length);
-    assert.match(legend, /transform="translate\(76 46\)"/, "Legend is inset in the plot's upper-left corner");
-    assert(legend.includes(`<rect class="release-family-legend-box" width="${Math.ceil(families.length / 4) * (compact ? 100 : 84) + 20}" height="160"`), "Two columns, four family rows and a two-line reference label, with room for larger phone text");
-    const columnWidth = compact ? 100 : 84;
-    assert.deepEqual(Array.from(legend.matchAll(/data-family="[^"]+" transform="translate\((\d+) (\d+)\)"/g), (match) => match.slice(1).map(Number)), families.map((_, i) => [Math.floor(i / 4) * columnWidth, 22 + i % 4 * 25]));
-    const labels = Array.from(legend.matchAll(/<text[^>]*>([^<]+)<\/text>/g), (match) => match[1]);
+    const [left, top, width, height] = svg.match(/viewBox="([^"]+)"/)![1].split(" ").map(Number);
+    const [x, y] = legend.match(/transform="translate\(([-\d.]+) ([-\d.]+)\)"/)!.slice(1).map(Number);
+    const [w, h] = legend.match(/<rect class="release-family-legend-box" width="(\d+)" height="(\d+)"/)!.slice(1).map(Number);
+    assert(x > left && y > top && x + w < left + width && y + h < top + height);
+    for (const point of svg.matchAll(/<circle cx="([^"]+)" cy="([^"]+)" r="13"/g)) {
+      const [cx, cy] = point.slice(1).map(Number);
+      assert(cx + 14 < x || cx - 14 > x + w || cy + 14 < y || cy - 14 > y + h, "Legend clears model markers");
+    }
+    const familyGrid = legend.split('<g class="release-reference-key"')[0];
+    const labels = Array.from(familyGrid.matchAll(/<text[^>]*>([^<]+)<\/text>/g), (match) => match[1]);
     for (const label of ["GPT", "Claude", "Gemini", "Gemma", "Qwen", "Kimi", "GLM", "Grok"]) assert(labels.includes(label));
     assert.equal(labels.length, families.length);
     assert.equal(Array.from(svg.matchAll(/class="release-model-logo"/g)).length, points.length + families.length, "Every point and legend family uses the same logo");
@@ -149,7 +153,7 @@ test("the existing index plots preserve their copy controls, black axes, and met
   }
   assert.match(css, /\.plot-methodology\s*\{[^}]*color:\s*var\(--annotation\);[^}]*font-size:\s*0\.75rem/);
   assert.match(css, /\.plot-address\s*\{[^}]*background:\s*linear-gradient\(90deg, var\(--sdsc-green\), var\(--uchicago-maroon\)\);[^}]*background-clip:\s*text;[^}]*font-size:\s*1\.375rem;[^}]*font-weight:\s*700;[^}]*text-decoration:\s*none/);
-  assert.match(css, /\.release-family-legend-box\s*\{[^}]*stroke:\s*#000;[^}]*stroke-width:\s*1;/);
+  assert.match(css, /\.release-family-legend-box\s*\{[^}]*stroke:\s*var\(--rule\);/);
 });
 
 test("the cost frontier follows Historical performance and plots each priced model at its current score", () => {
