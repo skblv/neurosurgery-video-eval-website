@@ -1,9 +1,8 @@
-import rawGestureResults from "./gestureResults.json";
+import { EVALUATIONS } from "./evaluations.ts";
 import type { LeaderboardBenchmark, LeaderboardMetric } from "./leaderboard";
 import { isLeaderboardModelVisible } from "./leaderboardVisibility";
 import {
   GESTURE_METRIC_ORDER,
-  parseGestureResultsFile,
   type GestureMetricId,
 } from "./gestureResultsSchema";
 
@@ -31,12 +30,10 @@ export const GESTURE_METRICS: Record<GestureMetricId, LeaderboardMetric<GestureM
   },
 };
 
-const parsed = parseGestureResultsFile(rawGestureResults);
+const parsed = EVALUATIONS.gestures;
+const visibleResults = parsed.benchmark.results.filter(isLeaderboardModelVisible);
 
-// The Actions leaderboard is the high-thinking-effort comparison supplied for
-// this release. Specialist references and older low-thinking runs remain in
-// the source dataset for summary scoring and provenance, but are not mixed
-// into this leaderboard.
+// Only the historical rows are curated. Approved evaluations carry their own settings.
 const HIGH_THINKING_ACTION_IDS = new Set([
   "claude-fable-5_1",
   "gpt-5_6-terra",
@@ -73,13 +70,18 @@ export const GESTURE_BENCHMARK: LeaderboardBenchmark<GestureMetricId> &
     macroF1: null,
     weightedF1: null,
   },
-  results: parsed.benchmark.results.filter(isLeaderboardModelVisible),
+  results: visibleResults,
 };
 
 export const GESTURE_LEADERBOARD: LeaderboardBenchmark<GestureMetricId> &
   Omit<typeof parsed.benchmark, "results"> = {
   ...GESTURE_BENCHMARK,
-  results: GESTURE_BENCHMARK.results.filter(({ id }) => HIGH_THINKING_ACTION_IDS.has(id) || ADDITIONAL_ACTION_IDS.has(id) || ["mvit-multi-task", "surgmotion", "lemonfm-linear-probe"].includes(id)),
+  results: visibleResults.filter(({ id, sourceRunId }) =>
+    sourceRunId.startsWith("evaluation/") ||
+    HIGH_THINKING_ACTION_IDS.has(id) ||
+    ADDITIONAL_ACTION_IDS.has(id) ||
+    ["mvit-multi-task", "surgmotion", "lemonfm-linear-probe"].includes(id)
+  ),
 };
 
 export const GESTURE_RESULTS_GENERATED_AT = parsed.generatedAt;

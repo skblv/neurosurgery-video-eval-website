@@ -97,7 +97,7 @@ export function GestureLeaderboard() {
           </p>
           <p>
             SDSC MViT Multi-Task, SurgMotion, and LemonFM (linear probe) are surgical foundation-model
-            reference rows; the other rows are high-thinking-effort model evaluations.
+            reference rows.
           </p>
         </div>
       </section>

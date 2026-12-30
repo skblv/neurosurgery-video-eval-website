@@ -9,9 +9,14 @@ export const GESTURE_METRIC_ORDER: GestureMetricId[] = [
 ];
 
 export const GESTURE_SCHEMA_VERSION = 1;
+export const GESTURE_DATASET_ID = "continuous-obgyn-case-001";
+
+export interface GestureModelResult extends LeaderboardResult<GestureMetricId> {
+  sourceRunId: string;
+}
 
 export interface GestureBenchmarkResults {
-  id: string;
+  id: typeof GESTURE_DATASET_ID;
   name: string;
   procedureCount: number;
   procedureId: string;
@@ -21,7 +26,7 @@ export interface GestureBenchmarkResults {
   annotatedFrameCount: number;
   unambiguousFrameCount: number;
   gestureClasses: string[];
-  results: LeaderboardResult<GestureMetricId>[];
+  results: GestureModelResult[];
 }
 
 export interface GestureResultsFile {
@@ -95,10 +100,9 @@ function parseMetric(value: unknown, where: string): MetricValue {
   return parsed;
 }
 
-function parseResult(value: unknown, where: string): LeaderboardResult<GestureMetricId> {
+function parseResult(value: unknown, where: string): GestureModelResult {
   const record = asRecord(value, where);
   requireExactKeys(record, RESULT_KEYS, where);
-  asString(record.sourceRunId, `${where}.sourceRunId`);
   const metricsRecord = asRecord(record.metrics, `${where}.metrics`);
   requireExactKeys(metricsRecord, GESTURE_METRIC_ORDER, `${where}.metrics`);
   const metrics = {} as Record<GestureMetricId, MetricValue>;
@@ -109,6 +113,7 @@ function parseResult(value: unknown, where: string): LeaderboardResult<GestureMe
     id: asString(record.id, `${where}.id`),
     model: asString(record.model, `${where}.model`),
     provider: asString(record.provider, `${where}.provider`),
+    sourceRunId: asString(record.sourceRunId, `${where}.sourceRunId`),
     metrics,
   };
 }
@@ -122,6 +127,7 @@ export function parseGestureResultsFile(raw: unknown): GestureResultsFile {
 
   const benchmarkRecord = asRecord(record.benchmark, "root.benchmark");
   requireExactKeys(benchmarkRecord, BENCHMARK_KEYS, "root.benchmark");
+  if (benchmarkRecord.id !== GESTURE_DATASET_ID) fail("root.benchmark.id", `expected ${GESTURE_DATASET_ID}`);
   if (!Array.isArray(benchmarkRecord.gestureClasses) || benchmarkRecord.gestureClasses.length === 0) {
     fail("root.benchmark.gestureClasses", "expected a non-empty array");
   }
@@ -145,7 +151,7 @@ export function parseGestureResultsFile(raw: unknown): GestureResultsFile {
     schemaVersion: GESTURE_SCHEMA_VERSION,
     generatedAt: asString(record.generatedAt, "root.generatedAt"),
     benchmark: {
-      id: asString(benchmarkRecord.id, "root.benchmark.id"),
+      id: benchmarkRecord.id,
       name: asString(benchmarkRecord.name, "root.benchmark.name"),
       procedureCount,
       procedureId: asString(benchmarkRecord.procedureId, "root.benchmark.procedureId"),

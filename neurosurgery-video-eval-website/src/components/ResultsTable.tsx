@@ -85,7 +85,7 @@ export function ResultsTable<MetricId extends string>({
       </thead>
       <tbody>
         {rows.map((row) => (
-          <tr key={row.key}>
+          <tr key={row.key} data-model-id={row.key}>
             <th scope="row">
               {row.provider === null ? (
                 <span className="model-icon" title={BASELINE_ICON_LABEL}>
