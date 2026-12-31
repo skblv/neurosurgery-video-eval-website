@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-24T16:26:11.215010+00:00",
+  "generatedAt": "2026-12-30T20:04:08.149Z",
   "datasets": {
     "cholect50": {
       "majorityBaseline": {
@@ -959,14 +959,14 @@
           "sourceRunId": "evaluation/eval-mv6xayrw-ca09f072-27c8-4e42-90d6-39bbe4e2cb2b/pitvis",
           "metrics": {
             "exactMatch": {
-              "value": 66.5,
-              "ciLow": 63.6,
-              "ciHigh": 69.1
+              "value": 66.60000000000001,
+              "ciLow": 63.7,
+              "ciHigh": 69.19999999999999
             },
             "microF1": {
-              "value": 57.49674054758801,
-              "ciLow": 54.19354838709678,
-              "ciHigh": 60.806345009914075
+              "value": 57.682291666666664,
+              "ciLow": 54.33526011560693,
+              "ciHigh": 60.95118898623279
             }
           }
         },

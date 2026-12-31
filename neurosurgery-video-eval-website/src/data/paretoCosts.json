@@ -43,7 +43,7 @@
     },
     {
       "id": "gemini-4-argon",
-      "costPerMillionFrames": 16640.418929945215
+      "costPerMillionFrames": 16800.77165170766
     },
     {
       "id": "gemma3-27b-it",

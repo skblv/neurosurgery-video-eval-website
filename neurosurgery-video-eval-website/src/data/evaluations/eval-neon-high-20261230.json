@@ -1,0 +1,144 @@
+{
+  "id": "eval-neon-high-20261230",
+  "modelId": "google/gemini-4-neon",
+  "displayName": "Gemini 4 Neon [high]",
+  "releaseDate": "2026-12-23",
+  "completedAt": 1798722751557,
+  "family": {
+    "id": "gemini",
+    "name": "Gemini"
+  },
+  "datasets": [
+    {
+      "id": "cadis",
+      "exactMatch": 62.92134831460674,
+      "microF1": 95.46738399462004,
+      "exactMatchCI": [
+        58.61423220973783,
+        67.04119850187266
+      ],
+      "microF1CI": [
+        94.83835914153762,
+        96.07210115684693
+      ]
+    },
+    {
+      "id": "cholect50",
+      "exactMatch": 82,
+      "microF1": 91.43939393939394,
+      "exactMatchCI": [
+        79.7,
+        84.5
+      ],
+      "microF1CI": [
+        90.18427980443776,
+        92.73069679849341
+      ]
+    },
+    {
+      "id": "cholect50verbs",
+      "exactMatch": 58.699999999999996,
+      "microF1": 75.29650965774314,
+      "exactMatchCI": [
+        55.800000000000004,
+        61.9
+      ],
+      "microF1CI": [
+        73.22780454232623,
+        77.43881997988602
+      ]
+    },
+    {
+      "id": "dsad",
+      "exactMatch": 24.6,
+      "microF1": 61.8289836622109,
+      "exactMatchCI": [
+        21.9,
+        27.200000000000003
+      ],
+      "microF1CI": [
+        59.788583509513735,
+        63.88072238555229
+      ]
+    },
+    {
+      "id": "endoscapes",
+      "exactMatch": 30.56234718826406,
+      "microF1": 82.07480592801694,
+      "exactMatchCI": [
+        26.405867970660147,
+        34.96332518337408
+      ],
+      "microF1CI": [
+        80.46958377801494,
+        83.78746594005449
+      ]
+    },
+    {
+      "id": "pitvis",
+      "exactMatch": 64.2,
+      "microF1": 58.5427135678392,
+      "exactMatchCI": [
+        61,
+        67.10000000000001
+      ],
+      "microF1CI": [
+        55.349135169762974,
+        61.759425493716336
+      ]
+    },
+    {
+      "id": "pitvissteps",
+      "exactMatch": 46.300000000000004,
+      "microF1": 46.300000000000004,
+      "exactMatchCI": [
+        43.2,
+        49.5
+      ],
+      "microF1CI": [
+        43.2,
+        49.5
+      ]
+    },
+    {
+      "id": "pitvqa",
+      "exactMatch": 38.4,
+      "microF1": 51.1,
+      "exactMatchCI": [
+        35.4,
+        41.4
+      ],
+      "microF1CI": [
+        48.449999999999996,
+        53.7
+      ]
+    },
+    {
+      "id": "sarrarp50",
+      "exactMatch": 31.446540880503143,
+      "microF1": 31.446540880503143,
+      "exactMatchCI": [
+        27.9874213836478,
+        34.74842767295597
+      ],
+      "microF1CI": [
+        27.9874213836478,
+        34.74842767295597
+      ]
+    },
+    {
+      "id": "surgvu",
+      "exactMatch": 23,
+      "microF1": 51.33315378400215,
+      "exactMatchCI": [
+        20.5,
+        25.8
+      ],
+      "microF1CI": [
+        49.37192790824686,
+        53.432282003710576
+      ]
+    }
+  ],
+  "costPerMillionFrames": 76023.70287912345
+}

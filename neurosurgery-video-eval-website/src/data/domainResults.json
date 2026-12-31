@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-24T16:26:11.215652+00:00",
+  "generatedAt": "2026-12-30T20:04:08.149Z",
   "datasets": {
     "dsad": {
       "majorityBaseline": {
@@ -447,14 +447,14 @@
           "sourceRunId": "evaluation/eval-mv6xayrw-ca09f072-27c8-4e42-90d6-39bbe4e2cb2b/dsad",
           "metrics": {
             "exactMatch": {
-              "value": 27.6,
-              "ciLow": 24.7,
-              "ciHigh": 30.4
+              "value": 28.499999999999996,
+              "ciLow": 25.6,
+              "ciHigh": 31.3
             },
             "microF1": {
-              "value": 59.5659765527563,
-              "ciLow": 57.3820395738204,
-              "ciHigh": 61.8469918296608
+              "value": 60.077332044465926,
+              "ciLow": 57.86407766990291,
+              "ciHigh": 62.24840451644575
             }
           }
         },
@@ -3326,9 +3326,9 @@
               "ciHigh": 36.79245283018868
             },
             "microF1": {
-              "value": 33.202202989771834,
+              "value": 33.17610062893082,
               "ciLow": 29.559748427672954,
-              "ciHigh": 36.821400472069236
+              "ciHigh": 36.79245283018868
             }
           }
         },
